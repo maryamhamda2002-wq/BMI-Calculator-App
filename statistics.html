@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BMI Statistics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #121212; color: white; margin: 0; padding: 50px; }
+        h1 { font-weight: bold; margin-bottom: 40px; text-align: center; }
+        .chart-container { width: 80%; max-width: 700px; margin: auto; }
+        a.button { display: inline-block; margin-top: 30px; padding: 12px 30px; background-color: #27ae60; color: white; border-radius: 10px; font-weight: bold; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>BMI Statistics Overview</h1>
+    <div class="chart-container">
+        <canvas id="bmiChart"></canvas>
+    </div>
+    <a href="/summary" class="button">Back to Summary</a>
+
+    <script>
+        const ctx = document.getElementById('bmiChart').getContext('2d');
+        const bmiChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Underweight', 'Normal', 'Overweight', 'Obese'],
+                datasets: [{
+                    label: 'Number of Users',
+                    data: [5, 12, 7, 3],
+                    backgroundColor: ['#f1c40f', '#2ecc71', '#e67e22', '#e74c3c'],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false }, title: { display: true, text: 'BMI Category Distribution', color: '#fff', font: { size: 18 } } },
+                scales: { x: { ticks: { color: '#fff' } }, y: { ticks: { color: '#fff' } } }
+            }
+        });
+    </script>
+</body>
+</html>

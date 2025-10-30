@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BMI Summary</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #121212; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { background-color: #1c1c1c; padding: 50px; border-radius: 15px; width: 450px; text-align: center; }
+        h1, h2 { font-weight: bold; }
+        .result { padding: 20px; border-radius: 12px; font-weight: bold; margin-bottom: 25px; color: white; }
+        .underweight { background-color: #f1c40f; }
+        .normal { background-color: #2ecc71; }
+        .overweight { background-color: #e67e22; }
+        .obese { background-color: #e74c3c; }
+        .formula { text-align: left; background: #2c3e50; padding: 20px; border-radius: 12px; font-family: monospace; margin-top: 20px; }
+        a.button { display: inline-block; margin-top: 25px; padding: 12px 30px; background-color: #27ae60; color: white; border-radius: 10px; font-weight: bold; text-decoration: none; margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Final BMI Summary</h1>
+
+        <div class="result {{ color }}">
+            <p><strong>Weight:</strong> {{ weight }} kg</p>
+            <p><strong>Height:</strong> {{ height_cm }} cm</p>
+            <p><strong>BMI:</strong> {{ bmi }}</p>
+            <p><strong>Category:</strong> {{ category }}</p>
+            <p>{{ advice }}</p>
+        </div>
+
+        <div class="formula">
+            <h2>Full Calculation Details:</h2>
+            <ul>
+                <li>Height in feet → cm conversion: {{ height_cm }} cm</li>
+                <li>BMI Formula: BMI = Weight ÷ (Height (m) × Height (m))</li>
+                <li>Calculated BMI: {{ bmi }}</li>
+            </ul>
+        </div>
+
+        <a href="/calculation" class="button">Recalculate BMI</a>
+        <a href="/statistics" class="button">View Statistics</a>
+    </div>
+</body>
+</html>
